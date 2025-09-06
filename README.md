@@ -1,36 +1,118 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VC管理ツール
 
-## Getting Started
+資金調達初心者向けのベンチャーキャピタル管理システムです。VCファンドとの進捗管理を効率的に行うことができます。
 
-First, run the development server:
+## 機能
 
+### 主要機能
+- **ファンド情報管理**: VCファンドの基本情報を登録・編集
+- **進捗トラッキング**: 投資プロセスの各段階を視覚的に管理
+- **ダッシュボード**: 全体的な進捗状況を一目で確認
+- **フィルタリング**: ステータスや投資ステージでファンドを絞り込み
+- **ローカルストレージ**: データをブラウザに自動保存
+
+### ファンド情報
+- ファンド名
+- 投資ステージ（プレシード、シード、シリーズA〜C+）
+- 注力分野（SaaS、フィンテック、AI・機械学習等）
+- 投資額レンジ
+- ウェブサイト・連絡先
+- メモ・備考
+
+### 進捗管理ステータス
+1. **見込み** - 初期調査段階
+2. **連絡済み** - 初回コンタクト完了
+3. **ミーティング予定** - 面談がスケジュール済み
+4. **ピッチ送付済み** - 資料を送付済み
+5. **デューデリ中** - 詳細調査中
+6. **決定待ち** - 投資判断待ち
+7. **投資済み** - 投資完了
+8. **断られた** - 投資見送り
+
+## 技術スタック
+
+- **Frontend**: React 18, Next.js 15
+- **Styling**: Tailwind CSS
+- **Language**: TypeScript
+- **Storage**: ローカルストレージ（ブラウザ内）
+
+## セットアップ
+
+### 必要な環境
+- Node.js 18以上
+- npm
+
+### インストールと起動
+
+1. 依存関係のインストール:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. 開発サーバーの起動:
+```bash
+npm run dev
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. ブラウザでアクセス:
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 使い方
 
-## Learn More
+### 初回利用時
+1. 「サンプルデータをロード」でデモデータを確認
+2. 「新規ファンド追加」から実際のVCファンド情報を登録
 
-To learn more about Next.js, take a look at the following resources:
+### 日常的な使い方
+1. **ファンド追加**: 新しく調査したVCファンドを登録
+2. **ステータス更新**: 各ファンドカードの「進行」ボタンでステータスを更新
+3. **詳細確認**: ファンドカードの▼ボタンで詳細情報を表示
+4. **フィルタリング**: ステータスや投資ステージで絞り込み検索
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### ダッシュボード機能
+- 進行中の案件数
+- 投資成功数
+- 総ファンド数
+- 断られた案件数
+- ステータス別内訳
+- 投資ステージ別内訳
+- 最近の更新履歴
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## ビルドとデプロイ
 
-## Deploy on Vercel
+### 本番ビルド
+```bash
+npm run build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 本番サーバー起動
+```bash
+npm run start
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## カスタマイズ
+
+### 投資ステージの追加
+`src/types/vc.ts`の`focusStage`型を編集
+
+### 注力分野の追加
+`src/components/FundForm.tsx`の`commonIndustries`配列を編集
+
+### ステータスの追加
+`src/types/vc.ts`の`status`型と関連するラベル定義を編集
+
+## データの永続化
+
+現在はブラウザのローカルストレージにデータを保存しています。
+本格的な利用には以下の拡張を検討してください：
+
+- データベース統合（Supabase, PlanetScale等）
+- ファイルエクスポート機能
+- バックアップ機能
+- マルチユーザー対応
+
+## ライセンス
+
+MIT License
